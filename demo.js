@@ -13,35 +13,74 @@ const views = {
   },
 }
 let currentMode
-let observer
+let startPending
+let stopPlayback
 
-function showMode(mode, retry = false) {
-  if (mode === currentMode && !retry) return
+function showMode(mode, { retry = false, immediate = false } = {}) {
+  if (mode === currentMode && !retry) {
+    if (immediate) startPending?.()
+    return
+  }
+  stopPlayback?.()
   currentMode = mode
-  observer?.disconnect()
   const { asset, height, description } = views[mode]
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.view === mode))
   }
 
-  const poster = new Image(1280, height)
-  poster.alt = description
-  poster.src = asset + '-poster.webp'
-  player.replaceChildren(poster)
-  player.id = 'player'
+  const video = document.createElement('video')
+  video.width = 1280
+  video.height = height
+  video.muted = true
+  video.defaultMuted = true
+  video.playsInline = true
+  video.loop = true
+  video.poster = asset + '-poster.webp'
+  video.setAttribute('aria-label', description)
+  player.replaceChildren(video)
 
-  function loadAnimation() {
-    if (poster.parentNode !== player) return
-    const feedback = document.createElement('div')
-    feedback.className = 'demo-feedback'
-    const message = document.createElement('span')
-    message.setAttribute('role', 'status')
-    feedback.append(message)
+  let observer
+  let animation
+  stopPlayback = () => {
+    observer?.disconnect()
+    startPending = null
+    if (video.hasAttribute('src')) {
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+    }
+    animation?.removeAttribute('src')
+  }
 
-    const animation = new Image(1280, height)
-    animation.alt = description
+  function offerAction(label, action) {
+    player.querySelector('.demo-action')?.remove()
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'demo-action'
+    button.textContent = label
+    button.setAttribute('aria-label', label + ' animation')
+    button.addEventListener('click', () => {
+      button.remove()
+      modeButtons.find(item => item.dataset.view === mode).focus({ preventScroll: true })
+      action()
+    }, { once: true })
+    player.append(button)
+  }
+
+  function useAnimation() {
+    if (video.parentNode !== player) return
+    const poster = new Image(1280, height)
+    poster.alt = description
+    poster.src = video.poster
+    player.replaceChildren(poster)
+    animation = new Image(1280, height)
+    animation.alt = ''
+    animation.className = 'demo-fallback'
     animation.onload = () => {
-      if (poster.parentNode === player) player.replaceChildren(animation)
+      if (poster.parentNode !== player) return
+      animation.alt = description
+      animation.classList.remove('demo-fallback')
+      player.replaceChildren(animation)
     }
     animation.onerror = () => {
       if (poster.parentNode !== player) return
@@ -49,30 +88,41 @@ function showMode(mode, retry = false) {
         animation.src = asset + '.gif'
         return
       }
-      message.textContent = 'The animation could not be loaded.'
-      const retryButton = document.createElement('button')
-      retryButton.type = 'button'
-      retryButton.textContent = 'Retry'
-      retryButton.addEventListener('click', () => {
-        modeButtons.find(button => button.dataset.view === mode).focus({ preventScroll: true })
-        showMode(mode, true)
-      })
-      feedback.append(retryButton)
-      player.append(feedback)
+      animation.remove()
+      offerAction('Retry', () => showMode(mode, { retry: true, immediate: true }))
     }
+    player.append(animation)
     animation.src = asset + '.webp'
   }
 
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(([entry], activeObserver) => {
-      if (entry.isIntersecting) {
-        activeObserver.disconnect()
-        loadAnimation()
-      }
-    }, { rootMargin: '80px 0px' })
+  function playVideo() {
+    video.play().catch(error => {
+      if (video.parentNode !== player) return
+      if (error.name === 'NotAllowedError') offerAction('Play', playVideo)
+      else useAnimation()
+    })
+  }
+
+  function start() {
+    if (startPending !== start || video.parentNode !== player) return
+    observer?.disconnect()
+    startPending = null
+    if (!video.canPlayType('video/mp4')) {
+      useAnimation()
+      return
+    }
+    video.onerror = useAnimation
+    video.src = asset + '.mp4'
+    playVideo()
+  }
+  startPending = start
+  if (!immediate && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start()
+    }, { rootMargin: '400px 0px' })
     observer.observe(player)
   } else {
-    loadAnimation()
+    start()
   }
 }
 
@@ -92,7 +142,7 @@ function readLocation() {
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
     const mode = button.dataset.view
-    showMode(mode)
+    showMode(mode, { immediate: true })
     const url = new URL(window.location.href)
     if (url.protocol === 'file:') {
       url.hash = 'view=' + mode
