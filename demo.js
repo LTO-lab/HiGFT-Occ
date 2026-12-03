@@ -36,9 +36,7 @@ function showMode(mode, retry = false) {
     feedback.className = 'demo-feedback'
     const message = document.createElement('span')
     message.setAttribute('role', 'status')
-    message.textContent = 'Loading animation...'
     feedback.append(message)
-    player.append(feedback)
 
     const animation = new Image(1280, height)
     animation.alt = description
@@ -60,6 +58,7 @@ function showMode(mode, retry = false) {
         showMode(mode, true)
       })
       feedback.append(retryButton)
+      player.append(feedback)
     }
     animation.src = asset + '.webp'
   }
