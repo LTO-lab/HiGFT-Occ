@@ -2,7 +2,7 @@
 
 ### [Paper](#paper-pending "Paper link not yet available") | [Project Page](https://lto-lab.github.io/HiGFT-Occ/) | [Code](https://github.com/LTO-lab/HiGFT-Occ)
 
-> Peng Ping, Tao Li, Quan Shi, Weiping Ding, Witold Pedrycz
+> Peng Ping, Tao Li, Quan Shi, Edmond Qi Wu, Weiping Ding, Witold Pedrycz
 
 ## News
 
