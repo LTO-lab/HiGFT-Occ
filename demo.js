@@ -1,85 +1,60 @@
-const player = document.querySelector('.demo')
-const modeButtons = [...document.querySelectorAll('.viewer-modes button')]
-const views = {
-  comparison: {
-    asset: 'assets/demo-comparison',
-    height: 960,
-    description: 'Daytime and nighttime scenes with six camera views, HiGFT-Occ prediction, and SurroundOcc ground truth',
-  },
-  multiview: {
-    asset: 'assets/demo-multiview',
-    height: 600,
-    description: 'Daytime and nighttime scenes with six camera images and camera-aligned predictions above Gaussian ellipsoids and two semantic occupancy views',
-  },
-}
-let currentMode
-
-function showMode(mode, retry = false) {
-  if (mode === currentMode && !retry) return
-  currentMode = mode
-  const { asset, height, description } = views[mode]
-  for (const button of modeButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.view === mode))
-  }
-
-  const poster = new Image(1280, height)
-  poster.alt = description
-  poster.src = asset + '-poster.webp'
+function loadAnimation(frame) {
+  const poster = frame.querySelector('img')
+  const asset = frame.dataset.animation
   const feedback = document.createElement('div')
   feedback.className = 'demo-feedback'
   const message = document.createElement('span')
   message.setAttribute('role', 'status')
-  message.textContent = 'Loading animation…'
   feedback.append(message)
-  player.replaceChildren(poster, feedback)
-  player.id = 'player'
+  frame.append(feedback)
 
-  const animation = new Image(1280, height)
-  animation.alt = description
-  animation.onload = () => {
-    if (poster.parentNode === player) player.replaceChildren(animation)
-  }
-  animation.onerror = () => {
-    if (poster.parentNode !== player) return
-    if (animation.src.endsWith('.webp')) {
-      animation.src = asset + '.gif'
-      return
+  function start() {
+    message.textContent = 'Loading animation...'
+    const animation = new Image(Number(poster.getAttribute('width')), Number(poster.getAttribute('height')))
+    animation.alt = poster.alt
+    animation.onload = () => {
+      poster.replaceWith(animation)
+      feedback.remove()
     }
-    message.textContent = 'The animation could not be loaded.'
-    const retryButton = document.createElement('button')
-    retryButton.type = 'button'
-    retryButton.textContent = 'Retry'
-    retryButton.addEventListener('click', () => {
-      modeButtons.find(button => button.dataset.view === mode).focus({ preventScroll: true })
-      showMode(mode, true)
-    })
-    feedback.append(retryButton)
-  }
-  animation.src = asset + '.webp'
-}
-
-function readLocation() {
-  const url = new URL(window.location.href)
-  const fragmentView = new URLSearchParams(url.hash.slice(1)).get('view')
-  const mode = fragmentView || url.searchParams.get('view')
-  showMode(mode === 'multiview' ? 'multiview' : 'comparison')
-}
-
-for (const button of modeButtons) {
-  button.addEventListener('click', () => {
-    const mode = button.dataset.view
-    showMode(mode)
-    const url = new URL(window.location.href)
-    if (url.protocol === 'file:') {
-      // File URLs allow same-document fragment changes across browsers.
-      url.hash = 'view=' + mode
-    } else {
-      if (url.hash.startsWith('#view=')) url.hash = ''
-      url.searchParams.set('view', mode)
+    animation.onerror = () => {
+      if (animation.src.endsWith('.webp')) {
+        animation.src = asset + '.gif'
+        return
+      }
+      message.textContent = 'The animation could not be loaded.'
+      const retry = document.createElement('button')
+      retry.type = 'button'
+      retry.textContent = 'Retry'
+      retry.addEventListener('click', () => {
+        retry.remove()
+        start()
+      })
+      feedback.append(retry)
     }
-    window.history.replaceState(window.history.state, '', url)
-  })
+    animation.src = asset + '.webp'
+  }
+  start()
 }
-readLocation()
-window.addEventListener('popstate', readLocation)
-window.addEventListener('hashchange', readLocation)
+
+const url = new URL(window.location.href)
+const legacyHashView = new URLSearchParams(url.hash.slice(1)).get('view')
+const view = legacyHashView || url.searchParams.get('view')
+if ((!url.hash || url.hash === '#demo' || legacyHashView) && (view === 'comparison' || view === 'multiview')) {
+  window.history.replaceState(window.history.state, '', '#' + view)
+  document.getElementById(view).scrollIntoView()
+}
+
+const frames = document.querySelectorAll('.demo[data-animation]')
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        observer.unobserve(entry.target)
+        loadAnimation(entry.target)
+      }
+    }
+  }, { rootMargin: '100px 0px' })
+  frames.forEach(frame => observer.observe(frame))
+} else {
+  frames.forEach(loadAnimation)
+}
