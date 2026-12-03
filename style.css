@@ -32,9 +32,9 @@ h2 { font-size: clamp(1.55rem, 4vw, 2.4rem); line-height: 1.2; letter-spacing: -
 .affiliation { color: var(--muted); }
 section { padding-block: clamp(2rem, 5vw, 3.5rem); }
 #abstract { background: #f4f6f7; }
-.abstract-copy, .method-copy { width: min(760px, calc(100% - 32px)); margin-inline: auto; }
+.abstract-copy { width: min(760px, calc(100% - 32px)); margin-inline: auto; }
 .abstract-copy h2, .framework h2 { margin-bottom: 1rem; text-align: center; }
-.method-copy { width: min(760px, 100%); margin-bottom: 1.35rem; }
+.method-copy { margin-bottom: 1.35rem; text-align: justify; }
 @media (max-width: 780px) {
   .project-title { grid-template-columns: minmax(0, 1fr); }
   .project-title h1 { grid-column: 1; }
