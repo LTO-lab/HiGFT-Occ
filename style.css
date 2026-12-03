@@ -28,7 +28,7 @@ h2 { font-size: clamp(1.55rem, 4vw, 2.4rem); line-height: 1.2; letter-spacing: -
 .project-title h1 { grid-column: 2; min-width: 0; container-type: inline-size; }
 .title-line { display: block; white-space: nowrap; font-size: min(2.5rem, 2.8cqi); letter-spacing: -.025em; }
 .project-title img { display: block; width: var(--logo-width); height: auto; }
-.authors { margin-top: 1rem; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 650; }
+.authors { margin-top: 1rem; font-size: clamp(1.05rem, 2vw, 1.25rem); font-weight: 400; }
 .affiliation { color: var(--muted); }
 section { padding-block: clamp(2rem, 5vw, 3.5rem); }
 #abstract { background: #f4f6f7; }
