@@ -11,10 +11,13 @@
 
 ## Demo
 
-<a href="https://lto-lab.github.io/HiGFT-Occ/?view=comparison#demo"><kbd>&nbsp;Prediction vs. Ground Truth&nbsp;</kbd></a>
-<a href="https://lto-lab.github.io/HiGFT-Occ/?view=multiview#demo"><kbd>&nbsp;Multi-View Predictions&nbsp;</kbd></a>
+### Prediction vs. Ground Truth
 
 ![HiGFT-Occ predictions and ground truth for daytime and nighttime driving scenes](assets/demo-comparison.gif)
+
+### Multi-View Predictions
+
+![Camera-aligned predictions and three occupancy views for the same daytime and nighttime scenes](assets/demo-multiview.gif)
 
 ## Overview
 
