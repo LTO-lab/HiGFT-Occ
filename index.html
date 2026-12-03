@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Two nuScenes validation scenes showing six synchronized cameras, HiGFT-Occ predictions, and SurroundOcc ground truth.">
   <title>HiGFT-Occ: Hierarchical Gaussian Reasoning with Progressive Temporal Fusion for 3D Semantic Occupancy Prediction</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="demo.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="demo.js?v=4" defer></script>
 </head>
 <body>
   <main>
@@ -27,20 +27,18 @@
       <img src="assets/higft-occ-framework.png" width="3000" height="1724" alt="HiGFT-Occ architecture with an overview, hierarchy-guided Gaussian sampling, ray–view 3D deformable aggregation, and progressive Gaussian temporal fusion.">
     </section>
     <section id="demo" aria-labelledby="demo-title">
-      <h2 id="demo-title">Occupancy Prediction Demo</h2>
-      <figure class="demo-view" id="comparison" aria-labelledby="comparison-title">
-        <figcaption><h3 id="comparison-title">Prediction vs. Ground Truth</h3></figcaption>
-        <div class="demo" data-animation="assets/demo-comparison">
-          <img src="assets/demo-comparison-poster.webp" width="1280" height="960" loading="lazy" alt="Six daytime and nighttime camera views above the HiGFT-Occ prediction and SurroundOcc ground truth">
-          <noscript><a href="assets/demo-comparison.gif">Open the comparison animation</a></noscript>
+      <div class="section-head">
+        <h2 id="demo-title">Occupancy Prediction Demo</h2>
+        <div class="viewer-modes" role="group" aria-label="Demo view">
+          <button type="button" data-view="comparison" aria-pressed="false" aria-controls="player">Prediction vs. Ground Truth</button>
+          <button type="button" data-view="multiview" aria-pressed="false" aria-controls="player">Multi-View Predictions</button>
         </div>
-      </figure>
-      <figure class="demo-view" id="multiview" aria-labelledby="multiview-title">
-        <figcaption><h3 id="multiview-title">Multi-View Predictions</h3></figcaption>
-        <div class="demo" data-animation="assets/demo-multiview">
-          <img src="assets/demo-multiview-poster.webp" width="1280" height="600" loading="lazy" alt="Six camera views and their corresponding occupancy predictions above three views of the predicted scene">
-          <noscript><a href="assets/demo-multiview.gif">Open the multi-view animation</a></noscript>
-        </div>
+      </div>
+      <figure class="demo" id="player">
+        <noscript>
+          <a href="assets/demo-comparison.gif">Prediction vs. Ground Truth</a> ·
+          <a href="assets/demo-multiview.gif">Multi-View Predictions</a>
+        </noscript>
       </figure>
     </section>
   </main>
