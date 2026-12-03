@@ -13,7 +13,8 @@ const views = {
     description: 'Daytime and nighttime scenes with six camera images and camera-aligned predictions above Gaussian ellipsoids and two semantic occupancy views',
   },
 }
-let currentMode = 'comparison'
+const requestedView = new URLSearchParams(window.location.search).get('view')
+let currentMode = requestedView === 'multiview' ? 'multiview' : 'comparison'
 
 function updatePlayer() {
   const { asset, height, description } = views[currentMode]
@@ -34,6 +35,12 @@ for (const button of modeButtons) {
   button.addEventListener('click', () => {
     currentMode = button.dataset.view
     updatePlayer()
+    if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
+      const url = new URL(window.location.href)
+      url.searchParams.set('view', currentMode)
+      window.history.replaceState(window.history.state, '', url)
+    }
   })
 }
+updatePlayer()
 window.addEventListener('pageshow', updatePlayer)

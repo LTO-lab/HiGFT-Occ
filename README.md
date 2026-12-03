@@ -1,6 +1,6 @@
 # HiGFT-Occ: Hierarchical Gaussian Reasoning with Progressive Temporal Fusion for 3D Semantic Occupancy Prediction
 
-### [Paper](#paper-pending "Paper link not yet available") | [Project Page](docs/project.md) | [Code](https://github.com/LTO-lab/HiGFT-Occ)
+### [Paper](#paper-pending "Paper link not yet available") | [Project Page](https://lto-lab.github.io/HiGFT-Occ/) | [Code](https://github.com/LTO-lab/HiGFT-Occ)
 
 <img align="right" src="docs/assets/lab-logo.png" width="150" alt="NTU ICVG lab logo, Nantong University">
 
@@ -9,13 +9,14 @@
 
 ## News
 
-- **December 3, 2026** — Added daytime and nighttime nuScenes demos with ground-truth comparisons and multi-view predictions.
+- **December 3, 2026** — The interactive HiGFT-Occ demo is now available.
 
 ## Demo
 
-![HiGFT-Occ predictions and ground truth for daytime and nighttime driving scenes](docs/assets/demo-comparison.gif)
+<a href="https://lto-lab.github.io/HiGFT-Occ/?view=comparison#demo"><kbd>&nbsp;Prediction vs. Ground Truth&nbsp;</kbd></a>
+<a href="https://lto-lab.github.io/HiGFT-Occ/?view=multiview#demo"><kbd>&nbsp;Multi-View Predictions&nbsp;</kbd></a>
 
-[View the multi-view predictions](docs/multiview.md#occupancy-prediction-demo)
+![HiGFT-Occ predictions and ground truth for daytime and nighttime driving scenes](docs/assets/demo-comparison.gif)
 
 ## Overview
 
