@@ -112,7 +112,7 @@ function showMode(mode, { retry = false, immediate = false } = {}) {
       return
     }
     video.onerror = useAnimation
-    video.src = asset + '.mp4'
+    video.src = asset + '.mp4?v=2'
     playVideo()
   }
   startPending = start
