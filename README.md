@@ -23,6 +23,10 @@ HiGFT-Occ predicts 3D semantic occupancy from multi-view images. Parent-level Ga
 
 ![HiGFT-Occ architecture and its spatial and temporal modules](docs/assets/higft-occ-framework.png)
 
+## Getting Started
+
+Code will be released upon publication.
+
 ## Related Projects
 
 Our work builds on [GaussianFormer](https://github.com/huang-yh/GaussianFormer) and [GaussianWorld](https://github.com/zuosc19/GaussianWorld).

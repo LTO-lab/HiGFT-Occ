@@ -24,4 +24,6 @@ HiGFT-Occ employs a hierarchical Gaussian representation to facilitate multi-vie
 
 ![Six camera views with HiGFT-Occ predictions and ground truth during daytime and nighttime driving](assets/demo-comparison.gif)
 
-For offline viewing, download and extract the repository, then open `docs/index.html` in your browser.
+## Getting Started
+
+Code will be released upon publication.
