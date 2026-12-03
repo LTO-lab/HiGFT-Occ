@@ -2,7 +2,7 @@
 
 <img align="right" src="docs/assets/lab-logo.png" width="150" alt="南通大学智能网联汽车实验室（NTU ICVG）">
 
-**Ping Peng, Li Tao** · Nantong University
+**Peng Ping, Tao Li, Quan Shi, Weiping Ding, Witold Pedrycz** · Nantong University
 
 HiGFT-Occ predicts 3D semantic occupancy from multi-view images through hierarchy-guided Gaussian refinement and progressive temporal fusion.
 
