@@ -1,6 +1,6 @@
 # HiGFT-Occ: Hierarchical Gaussian Reasoning with Progressive Temporal Fusion for 3D Semantic Occupancy Prediction
 
-### $\color{#0969da}{\underline{\textsf{\textbf{Paper}}}}$ | [Project Page](docs/project.md) | [Code](https://github.com/LTO-lab/HiGFT-Occ)
+### [Paper](#paper-pending "Paper link not yet available") | [Project Page](docs/project.md) | [Code](https://github.com/LTO-lab/HiGFT-Occ)
 
 <img align="right" src="docs/assets/lab-logo.png" width="150" alt="NTU ICVG lab logo, Nantong University">
 
