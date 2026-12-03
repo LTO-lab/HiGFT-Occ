@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Two nuScenes validation scenes showing six synchronized cameras, HiGFT-Occ predictions, and SurroundOcc ground truth.">
   <title>HiGFT-Occ: Hierarchical Gaussian Reasoning with Progressive Temporal Fusion for 3D Semantic Occupancy Prediction</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="demo.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="demo.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -30,15 +30,15 @@
       <div class="section-head">
         <h2 id="demo-title">Occupancy Prediction Demo</h2>
         <div class="viewer-modes" role="group" aria-label="Demo view">
-          <button type="button" data-view="comparison" aria-pressed="true" aria-controls="player">Prediction vs. Ground Truth</button>
+          <button type="button" data-view="comparison" aria-pressed="false" aria-controls="player">Prediction vs. Ground Truth</button>
           <button type="button" data-view="multiview" aria-pressed="false" aria-controls="player">Multi-View Predictions</button>
         </div>
       </div>
-      <figure class="demo">
-        <picture>
-          <source id="player-webp" type="image/webp" srcset="assets/demo-comparison.webp">
-          <img id="player" src="assets/demo-comparison.gif" width="1280" height="960" alt="Daytime and nighttime scenes with six camera views, HiGFT-Occ prediction, and SurroundOcc ground truth">
-        </picture>
+      <figure class="demo" id="player">
+        <noscript>
+          <a href="assets/demo-comparison.gif">Prediction vs. Ground Truth</a> ·
+          <a href="assets/demo-multiview.gif">Multi-View Predictions</a>
+        </noscript>
       </figure>
     </section>
   </main>

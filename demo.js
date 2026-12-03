@@ -1,5 +1,4 @@
-const player = document.querySelector('#player')
-const webpSource = document.querySelector('#player-webp')
+const player = document.querySelector('.demo')
 const modeButtons = [...document.querySelectorAll('.viewer-modes button')]
 const views = {
   comparison: {
@@ -13,34 +12,74 @@ const views = {
     description: 'Daytime and nighttime scenes with six camera images and camera-aligned predictions above Gaussian ellipsoids and two semantic occupancy views',
   },
 }
-const requestedView = new URLSearchParams(window.location.search).get('view')
-let currentMode = requestedView === 'multiview' ? 'multiview' : 'comparison'
+let currentMode
 
-function updatePlayer() {
-  const { asset, height, description } = views[currentMode]
+function showMode(mode, retry = false) {
+  if (mode === currentMode && !retry) return
+  currentMode = mode
+  const { asset, height, description } = views[mode]
   for (const button of modeButtons) {
-    button.setAttribute('aria-pressed', String(button.dataset.view === currentMode))
+    button.setAttribute('aria-pressed', String(button.dataset.view === mode))
   }
-  player.alt = description
-  player.height = height
-  if (webpSource.getAttribute('srcset') !== asset + '.webp') {
-    webpSource.setAttribute('srcset', asset + '.webp')
+
+  const poster = new Image(1280, height)
+  poster.alt = description
+  poster.src = asset + '-poster.webp'
+  const feedback = document.createElement('div')
+  feedback.className = 'demo-feedback'
+  const message = document.createElement('span')
+  message.setAttribute('role', 'status')
+  message.textContent = 'Loading animation…'
+  feedback.append(message)
+  player.replaceChildren(poster, feedback)
+  player.id = 'player'
+
+  const animation = new Image(1280, height)
+  animation.alt = description
+  animation.onload = () => {
+    if (poster.parentNode === player) player.replaceChildren(animation)
   }
-  if (player.getAttribute('src') !== asset + '.gif') {
-    player.setAttribute('src', asset + '.gif')
+  animation.onerror = () => {
+    if (poster.parentNode !== player) return
+    if (animation.src.endsWith('.webp')) {
+      animation.src = asset + '.gif'
+      return
+    }
+    message.textContent = 'The animation could not be loaded.'
+    const retryButton = document.createElement('button')
+    retryButton.type = 'button'
+    retryButton.textContent = 'Retry'
+    retryButton.addEventListener('click', () => {
+      modeButtons.find(button => button.dataset.view === mode).focus({ preventScroll: true })
+      showMode(mode, true)
+    })
+    feedback.append(retryButton)
   }
+  animation.src = asset + '.webp'
+}
+
+function readLocation() {
+  const url = new URL(window.location.href)
+  const fragmentView = new URLSearchParams(url.hash.slice(1)).get('view')
+  const mode = fragmentView || url.searchParams.get('view')
+  showMode(mode === 'multiview' ? 'multiview' : 'comparison')
 }
 
 for (const button of modeButtons) {
   button.addEventListener('click', () => {
-    currentMode = button.dataset.view
-    updatePlayer()
-    if (window.location.protocol === 'https:' || window.location.protocol === 'http:') {
-      const url = new URL(window.location.href)
-      url.searchParams.set('view', currentMode)
-      window.history.replaceState(window.history.state, '', url)
+    const mode = button.dataset.view
+    showMode(mode)
+    const url = new URL(window.location.href)
+    if (url.protocol === 'file:') {
+      // File URLs allow same-document fragment changes across browsers.
+      url.hash = 'view=' + mode
+    } else {
+      if (url.hash.startsWith('#view=')) url.hash = ''
+      url.searchParams.set('view', mode)
     }
+    window.history.replaceState(window.history.state, '', url)
   })
 }
-updatePlayer()
-window.addEventListener('pageshow', updatePlayer)
+readLocation()
+window.addEventListener('popstate', readLocation)
+window.addEventListener('hashchange', readLocation)
