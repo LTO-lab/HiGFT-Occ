@@ -48,12 +48,12 @@ const frames = document.querySelectorAll('.demo[data-animation]')
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting) {
+      if (entry.intersectionRatio >= 0.1) {
         observer.unobserve(entry.target)
         loadAnimation(entry.target)
       }
     }
-  }, { rootMargin: '100px 0px' })
+  }, { threshold: 0.1 })
   frames.forEach(frame => observer.observe(frame))
 } else {
   frames.forEach(loadAnimation)
