@@ -3,11 +3,13 @@ const modeButtons = [...document.querySelectorAll('.viewer-modes button')]
 const views = {
   comparison: {
     asset: 'assets/demo-comparison',
+    codec: 'av01.1.08M.08',
     height: 960,
     description: 'Daytime and nighttime scenes with six camera views, HiGFT-Occ prediction, and SurroundOcc ground truth',
   },
   multiview: {
     asset: 'assets/demo-multiview',
+    codec: 'av01.1.05M.08',
     height: 600,
     description: 'Six camera views and their corresponding occupancy predictions above three views of the predicted scene',
   },
@@ -23,7 +25,7 @@ function showMode(mode, { retry = false, immediate = false } = {}) {
   }
   stopPlayback?.()
   currentMode = mode
-  const { asset, height, description } = views[mode]
+  const { asset, codec, height, description } = views[mode]
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.view === mode))
   }
@@ -35,7 +37,6 @@ function showMode(mode, { retry = false, immediate = false } = {}) {
   video.defaultMuted = true
   video.playsInline = true
   video.loop = true
-  video.poster = asset + '-poster.webp'
   video.setAttribute('aria-label', description)
   player.replaceChildren(video)
 
@@ -84,7 +85,7 @@ function showMode(mode, { retry = false, immediate = false } = {}) {
     }
     animation.onerror = () => {
       if (poster.parentNode !== player) return
-      if (animation.src.endsWith('.webp')) {
+      if (animation.src.endsWith('.avif')) {
         animation.src = asset + '.gif'
         return
       }
@@ -92,34 +93,42 @@ function showMode(mode, { retry = false, immediate = false } = {}) {
       offerAction('Retry', () => showMode(mode, { retry: true, immediate: true }))
     }
     player.append(animation)
-    animation.src = asset + '.webp'
+    animation.src = 'assets/preview-' + mode + '.avif'
   }
 
   function playVideo() {
+    const source = video.src
     video.play().catch(error => {
-      if (video.parentNode !== player) return
+      if (video.parentNode !== player || video.src !== source) return
       if (error.name === 'NotAllowedError') offerAction('Play', playVideo)
-      else useAnimation()
+      else playNextSource()
     })
+  }
+
+  const sources = []
+  if (video.canPlayType(`video/webm; codecs="${codec}"`)) sources.push(asset + '.webm')
+  if (video.canPlayType('video/mp4')) sources.push(asset + '.mp4?v=2')
+
+  function playNextSource() {
+    if (video.parentNode !== player) return
+    if (!sources.length) return useAnimation()
+    video.src = sources.shift()
+    playVideo()
   }
 
   function start() {
     if (startPending !== start || video.parentNode !== player) return
     observer?.disconnect()
     startPending = null
-    if (!video.canPlayType('video/mp4')) {
-      useAnimation()
-      return
-    }
-    video.onerror = useAnimation
-    video.src = asset + '.mp4?v=2'
-    playVideo()
+    video.poster = asset + '-start.webp'
+    video.onerror = playNextSource
+    playNextSource()
   }
   startPending = start
   if (!immediate && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) start()
-    }, { rootMargin: '400px 0px' })
+    }, { rootMargin: '64px 0px' })
     observer.observe(player)
   } else {
     start()
