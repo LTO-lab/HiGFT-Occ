@@ -12,11 +12,17 @@
 
 ### Prediction vs. Ground Truth
 
-![HiGFT-Occ predictions and ground truth for daytime and nighttime driving scenes](assets/demo-comparison.gif)
+<picture>
+  <source type="image/avif" srcset="https://raw.githubusercontent.com/LTO-lab/HiGFT-Occ/gh-pages/assets/preview-comparison.avif">
+  <img src="assets/demo-comparison.gif" alt="HiGFT-Occ predictions and ground truth for daytime and nighttime driving scenes">
+</picture>
 
 ### Multi-View Predictions
 
-![Camera-aligned predictions and three occupancy views for the same daytime and nighttime scenes](assets/demo-multiview.gif)
+<picture>
+  <source type="image/avif" srcset="https://raw.githubusercontent.com/LTO-lab/HiGFT-Occ/gh-pages/assets/preview-multiview.avif">
+  <img src="assets/demo-multiview.gif" alt="Camera-aligned predictions and three occupancy views for the same daytime and nighttime scenes">
+</picture>
 
 ## Overview
 
